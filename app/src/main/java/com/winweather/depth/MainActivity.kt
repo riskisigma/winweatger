@@ -586,11 +586,11 @@ class MainActivity : AppCompatActivity() {
                 renderSavedCitiesList()
                 return
             }
-            tvCityListHeader.text = "Mencari "$q"..."
+            tvCityListHeader.text = "Mencari \"$q\"..."
             lifecycleScope.launch {
                 val results = WeatherRepository.searchCities(q)
                 if (results.isEmpty()) {
-                    tvCityListHeader.text = "Kota "$q" tidak ditemukan. Daftar tersimpan:"
+                    tvCityListHeader.text = "Kota \"$q\" tidak ditemukan. Daftar tersimpan:"
                     renderSavedCitiesList()
                     return@launch
                 }
